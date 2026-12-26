@@ -86,6 +86,7 @@ export default {
         found: '{n} proyek ditemukan',
         empty: 'Belum ada proyek yang cocok.',
         reset: 'Reset pencarian',
+        visitWebsite: 'Lihat website',
     },
     testimonials: {
         eyebrow: 'Testimoni',

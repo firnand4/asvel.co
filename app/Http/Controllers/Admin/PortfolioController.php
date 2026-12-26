@@ -69,6 +69,7 @@ class PortfolioController extends Controller
             'category'     => 'nullable|string|max:100',
             'image_file'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
             'remove_image' => 'nullable|boolean',
+            'live_url'     => 'nullable|url|max:255',
             'description'  => 'nullable|string',
             'tech'         => 'nullable|array',
             'problem'      => 'nullable|string',

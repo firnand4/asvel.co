@@ -45,6 +45,8 @@ function ProjectImage({ project, uniform }) {
 export function ProjectCard({ project: p, t, className = '', hidden = false, uniform = false }) {
     // Full class names so Tailwind generates them
     const clamp = (lines) => (uniform ? { 2: 'line-clamp-2', 3: 'line-clamp-3' }[lines] : '');
+    const liveUrl = p.live_url && /^https?:\/\//i.test(p.live_url.trim()) ? p.live_url.trim() : null;
+    const hasProblemOrResult = Boolean(p.problem || p.result);
 
     return (
         <div
@@ -61,7 +63,17 @@ export function ProjectCard({ project: p, t, className = '', hidden = false, uni
                 )}
 
                 <h3 className={`text-base font-semibold leading-snug text-fg group-hover:text-brand transition-colors ${clamp(2)}`} title={uniform ? p.title : undefined}>
-                    {p.title}
+                    {liveUrl ? (
+                        <a
+                            href={liveUrl}
+                            target="_blank"
+                            rel="noopener"
+                            tabIndex={hidden ? -1 : undefined}
+                            className="hover:underline"
+                        >
+                            {p.title}
+                        </a>
+                    ) : p.title}
                 </h3>
 
                 {p.description && (
@@ -80,7 +92,7 @@ export function ProjectCard({ project: p, t, className = '', hidden = false, uni
                     </div>
                 )}
 
-                {(p.problem || p.result) && (
+                {hasProblemOrResult && (
                     <div className={`${uniform ? 'mt-auto' : 'mt-1'} pt-3 border-t border-line-soft text-[13px] space-y-2`}>
                         {p.problem && (
                             <div>
@@ -94,6 +106,21 @@ export function ProjectCard({ project: p, t, className = '', hidden = false, uni
                                 <p className={`text-fg-2 leading-relaxed ${clamp(2)}`}>{p.result}</p>
                             </div>
                         )}
+                    </div>
+                )}
+
+                {liveUrl && (
+                    <div className={uniform && !hasProblemOrResult ? 'mt-auto pt-2' : 'pt-2'}>
+                        <a
+                            href={liveUrl}
+                            target="_blank"
+                            rel="noopener"
+                            tabIndex={hidden ? -1 : undefined}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2/70 px-3 py-1 text-xs font-semibold text-fg-2 hover:border-brand/50 hover:text-brand transition-colors"
+                        >
+                            {t.portfolio.visitWebsite || 'Lihat website'}
+                            <span aria-hidden="true">↗</span>
+                        </a>
                     </div>
                 )}
             </div>
@@ -274,6 +301,7 @@ export default function Portfolio({ projects = [] }) {
     // Mouse drag and touch swipe (touch-action: pan-y keeps vertical page scrolling on phones).
     const onPointerDown = (e) => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.target.closest('a')) return;
         const m = motion.current;
         m.tween = null;
         m.fling = 0;

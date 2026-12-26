@@ -12,6 +12,7 @@ export default function Form({ project }) {
         category: project.category || '',
         image_file: null,
         remove_image: false,
+        live_url: project.live_url || '',
         description: project.description || '',
         emoji: project.emoji || '🚀',
         color: project.color || '#6c63ff',
@@ -71,6 +72,15 @@ export default function Form({ project }) {
                             value={data.category} onChange={e => setData('category', e.target.value)}
                         />
                         {errors.category && <div className="badge-danger">{errors.category}</div>}
+                    </div>
+
+                    <div className="admin-form-group">
+                        <label className="admin-label">Live URL (optional)</label>
+                        <input
+                            type="url" className="admin-input" placeholder="https://example.com"
+                            value={data.live_url} onChange={e => setData('live_url', e.target.value)}
+                        />
+                        {errors.live_url && <div className="badge-danger">{errors.live_url}</div>}
                     </div>
 
                     <ImageUpload

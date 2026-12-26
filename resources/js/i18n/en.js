@@ -86,6 +86,7 @@ export default {
         found: '{n} projects found',
         empty: 'No matching projects yet.',
         reset: 'Reset search',
+        visitWebsite: 'Visit website',
     },
     testimonials: {
         eyebrow: 'Testimonials',
