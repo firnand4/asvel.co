@@ -6,7 +6,7 @@ export default function Footer({ settings, copy, servicePages = [] }) {
     const companyLinks = ['about', 'portfolio', 'team', 'blog', 'contact'];
 
     return (
-        <footer className="bg-page border-t border-line text-muted pt-16 pb-8 overflow-hidden">
+        <footer className="footer-bg border-t border-line text-muted pt-16 pb-8 overflow-hidden">
 
 
             <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">

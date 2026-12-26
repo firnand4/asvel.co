@@ -1,55 +1,63 @@
 @tailwind base;
 
 @layer base {
-    /* Light: warm off-white and stone, muted teal accent, deep indigo brand */
+    /* Light: warm natural alabaster and stone paper tones, calm indigo brand, deep teal accent */
     :root {
         color-scheme: light;
-        --page: 255 255 255;
-        --section: 241 240 234;
+        --page: 250 249 245;
+        --section: 238 235 228;
         --surface: 255 255 255;
-        --surface-2: 245 244 239;
-        --fg: 24 24 27;
-        --fg-2: 63 63 70;
-        --muted: 82 82 91;
-        --subtle: 113 113 122;
+        --surface-2: 245 243 237;
+        --fg: 24 24 23;
+        --fg-2: 61 60 57;
+        --muted: 92 90 85;
+        --subtle: 122 120 114;
         --accent: 15 118 110;
         --brand: 67 56 202;
-        --line: rgb(24 24 27 / 0.12);
-        --line-soft: rgb(24 24 27 / 0.07);
+        --line: rgb(24 24 23 / 0.11);
+        --line-soft: rgb(24 24 23 / 0.07);
+        --hero-top: 252 251 247;
+        --hero-bottom: 243 240 233;
+        --hero-light: rgb(255 255 255 / 0.72);
+        --hero-tint: rgb(176 168 150 / 0.16);
     }
 
-    /* Dark: neutral charcoal (not blue-black). .theme-dark forces these on a sub-tree, e.g. the hero camera demo */
+    /* Dark: warm matte graphite-charcoal (natural, no cold blue-black or neon cast) */
     .dark, .theme-dark {
         color-scheme: dark;
-        --page: 17 17 19;
-        --section: 26 26 30;
-        --surface: 32 32 37;
-        --surface-2: 40 40 46;
-        --fg: 244 244 245;
-        --fg-2: 212 212 216;
-        --muted: 161 161 170;
-        --subtle: 120 120 130;
+        --page: 19 19 18;
+        --section: 26 26 24;
+        --surface: 32 32 30;
+        --surface-2: 40 40 37;
+        --fg: 244 243 239;
+        --fg-2: 214 212 206;
+        --muted: 163 161 154;
+        --subtle: 122 120 114;
         --accent: 94 234 212;
         --brand: 165 180 252;
-        --line: rgb(255 255 255 / 0.1);
-        --line-soft: rgb(255 255 255 / 0.06);
+        --line: rgb(244 243 239 / 0.10);
+        --line-soft: rgb(244 243 239 / 0.06);
+        --hero-top: 25 25 23;
+        --hero-bottom: 16 16 15;
+        --hero-light: rgb(255 252 245 / 0.055);
+        --hero-tint: rgb(0 0 0 / 0.22);
     }
 
     /* Solid deep-indigo block used for one section as a deliberate accent, same in both themes */
     .theme-ink {
         color-scheme: dark;
-        --page: 30 27 75;
-        --section: 30 27 75;
-        --surface: 43 39 104;
-        --surface-2: 52 47 122;
+        --page: 28 27 64;
+        --section: 28 27 64;
+        --surface: 40 38 86;
+        --surface-2: 50 47 104;
         --fg: 255 255 255;
         --fg-2: 224 231 255;
         --muted: 199 210 254;
         --subtle: 165 180 252;
         --accent: 94 234 212;
         --brand: 199 210 254;
-        --line: rgb(255 255 255 / 0.16);
-        --line-soft: rgb(255 255 255 / 0.1);
+        --line: rgb(255 255 255 / 0.15);
+        --line-soft: rgb(255 255 255 / 0.09);
     }
 }
 @tailwind components;
@@ -64,26 +72,58 @@
 }
 
 /* ── Section backgrounds ──────────────────────────────────────────
-   Sections alternate page / section tone by their position among the sections that
-   are actually rendered (empty sections return null), so hiding one never puts two
-   blocks of the same colour next to each other. Process keeps its ink block. */
+   Sections alternate warm paper / stone (or charcoal / lifted charcoal in dark mode)
+   so each block feels naturally separated without decorative noise. */
 @layer components {
     main > section {
         background-color: rgb(var(--page));
     }
+
     main > section:nth-of-type(even):not(.theme-ink) {
         background-color: rgb(var(--section));
+        background-image: linear-gradient(180deg, rgb(var(--section)), rgb(var(--section) / 0.88));
         border-top: 1px solid var(--line-soft);
         border-bottom: 1px solid var(--line-soft);
     }
 
-    /* Hero: soft, low-contrast wash (brand from top right, accent from bottom left) */
-    .hero-bg {
+    main > section.theme-ink {
         background-color: rgb(var(--page));
         background-image:
-            radial-gradient(ellipse 65% 70% at 100% 0%, rgb(var(--brand) / 0.09), transparent 70%),
-            radial-gradient(ellipse 55% 60% at 0% 100%, rgb(var(--accent) / 0.07), transparent 70%),
-            linear-gradient(to bottom, rgb(var(--page)), rgb(var(--section) / 0.6));
+            radial-gradient(ellipse 70% 50% at 50% 0%, rgb(255 255 255 / 0.05), transparent 70%),
+            linear-gradient(180deg, rgb(30 29 68), rgb(21 20 50));
+    }
+
+    /* Hero: natural tonal depth (warm daylight on matte paper in light, soft overhead key-light on charcoal in dark) */
+    .hero-bg {
+        position: relative;
+        isolation: isolate;
+        background-color: rgb(var(--hero-top));
+        background-image:
+            radial-gradient(ellipse 75% 60% at 24% 8%, var(--hero-light), transparent 68%),
+            radial-gradient(ellipse 65% 65% at 88% 85%, var(--hero-tint), transparent 70%),
+            linear-gradient(165deg, rgb(var(--hero-top)) 0%, rgb(var(--hero-bottom)) 100%);
+        border-bottom: 1px solid var(--line-soft);
+    }
+
+    /* Very subtle matte paper / film texture so tonal gradients feel tactile and organic */
+    .hero-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.032;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Grounded natural footer surface */
+    .footer-bg {
+        background-color: rgb(var(--section));
+    }
+
+    /* Gentle natural elevation for white cards on light backgrounds */
+    :root:not(.dark) main > section:not(.theme-ink) .bg-surface:not(input):not(textarea):not(button):not(span) {
+        box-shadow: 0 1px 2px rgb(24 24 23 / 0.04), 0 8px 22px -16px rgb(24 24 23 / 0.08);
     }
 
     /* Horizontal scrollers keep touch/trackpad scrolling but hide the bar */

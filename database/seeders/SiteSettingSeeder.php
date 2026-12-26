@@ -15,12 +15,24 @@ use Illuminate\Database\Seeder;
 class SiteSettingSeeder extends Seeder
 {
     private const LEGACY_DEFAULTS = [
-        'company_name' => 'ASVEL',
-        'tagline'      => 'Building Scalable Digital Solutions',
-        'subheadline'  => 'ASVEL is a premier software house specializing in Web Development, Mobile Apps, AI & Computer Vision, and Data Science — turning your ideas into powerful digital products.',
-        'about_intro'  => 'ASVEL is a technology-driven software house founded by engineers who believe that great software is the foundation of every successful modern business. We combine deep technical expertise with a passion for solving complex problems.',
-        'vision'       => 'To be the leading software partner for businesses across Southeast Asia and beyond — empowering growth through intelligent technology.',
-        'mission'      => 'Deliver scalable, high-quality software solutions that exceed expectations, on time and on budget.',
+        'company_name' => ['ASVEL'],
+        'tagline'      => ['Building Scalable Digital Solutions'],
+        'subheadline'  => ['ASVEL is a premier software house specializing in Web Development, Mobile Apps, AI & Computer Vision, and Data Science — turning your ideas into powerful digital products.'],
+        'about_intro'  => [
+            'ASVEL is a technology-driven software house founded by engineers who believe that great software is the foundation of every successful modern business. We combine deep technical expertise with a passion for solving complex problems.',
+            'Asvel Coding Factory adalah software house di Malang. Kami membantu bisnis membangun aplikasi yang rapi, cepat, dan mudah dikembangkan, termasuk sistem AI computer vision untuk kebutuhan operasional.',
+            'Asvel Coding Factory adalah software house berbasis di Malang yang merancang dan membangun aplikasi web custom, WebGIS, aplikasi Android, serta sistem AI computer vision. Kami memulai setiap proyek dari pemahaman langsung terhadap alur kerja di lapangan agar perangkat lunak yang dihasilkan benar-benar menyelesaikan kebutuhan operasional.',
+        ],
+        'vision'       => [
+            'To be the leading software partner for businesses across Southeast Asia and beyond — empowering growth through intelligent technology.',
+            'Menjadi mitra teknologi terpercaya bagi bisnis di Indonesia.',
+            'Menghadirkan solusi perangkat lunak dan AI yang relevan, andal, dan terukur manfaatnya bagi organisasi di Indonesia.',
+        ],
+        'mission'      => [
+            'Deliver scalable, high-quality software solutions that exceed expectations, on time and on budget.',
+            'Membuat software berkualitas yang selesai tepat waktu, sesuai anggaran, dan mudah dirawat.',
+            'Membangun setiap sistem dengan arsitektur yang bersih, dokumentasi lengkap, serta pendampingan teknis berkelanjutan.',
+        ],
     ];
 
     public function run(): void
@@ -35,9 +47,9 @@ class SiteSettingSeeder extends Seeder
             ['key'=>'office_address','value'=>'Malang, Jawa Timur, Indonesia','type'=>'text','label'=>'Office Address'],
             ['key'=>'office_hours','value'=>'24/7','type'=>'text','label'=>'Office Hours'],
             ['key'=>'maps_embed_url','value'=>'','type'=>'text','label'=>'Google Maps Embed URL (https://www.google.com/maps?...&output=embed)'],
-            ['key'=>'about_intro','value'=>'Asvel Coding Factory adalah software house di Malang. Kami membantu bisnis membangun aplikasi yang rapi, cepat, dan mudah dikembangkan, termasuk sistem AI computer vision untuk kebutuhan operasional.','type'=>'textarea','label'=>'About Introduction'],
-            ['key'=>'vision','value'=>'Menjadi mitra teknologi terpercaya bagi bisnis di Indonesia.','type'=>'textarea','label'=>'Vision'],
-            ['key'=>'mission','value'=>'Membuat software berkualitas yang selesai tepat waktu, sesuai anggaran, dan mudah dirawat.','type'=>'textarea','label'=>'Mission'],
+            ['key'=>'about_intro','value'=>'Asvel Coding Factory membangun aplikasi web custom, WebGIS, aplikasi Android, dan sistem AI computer vision untuk bisnis maupun instansi. Kami menangani proyek secara menyeluruh, mulai dari pemetaan kebutuhan hingga siap digunakan di lapangan.','type'=>'textarea','label'=>'About Introduction'],
+            ['key'=>'vision','value'=>'Menjadi partner teknologi jangka panjang bagi bisnis dan instansi di Indonesia.','type'=>'textarea','label'=>'Vision'],
+            ['key'=>'mission','value'=>'Menghadirkan software yang rapi, tepat guna, dan mudah dirawat oleh tim Anda.','type'=>'textarea','label'=>'Mission'],
             ['key'=>'linkedin_url','value'=>'#','type'=>'text','label'=>'LinkedIn URL'],
             ['key'=>'github_url','value'=>'#','type'=>'text','label'=>'GitHub URL'],
             ['key'=>'twitter_url','value'=>'#','type'=>'text','label'=>'Twitter URL'],
@@ -47,8 +59,8 @@ class SiteSettingSeeder extends Seeder
         foreach ($settings as $s) {
             $setting = SiteSetting::firstOrCreate(['key' => $s['key']], $s);
 
-            $legacy = self::LEGACY_DEFAULTS[$s['key']] ?? null;
-            if ($legacy !== null && $setting->value === $legacy) {
+            $legacy = self::LEGACY_DEFAULTS[$s['key']] ?? [];
+            if (in_array($setting->value, $legacy, true)) {
                 $setting->update(['value' => $s['value']]);
             }
         }

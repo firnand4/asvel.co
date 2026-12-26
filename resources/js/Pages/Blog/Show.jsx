@@ -29,17 +29,21 @@ function Article({ post, settings, seo }) {
             </header>
 
             <main className="bg-page text-fg-2 min-h-screen">
-                <article className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
-                    <div className="flex flex-wrap items-center gap-3 text-sm text-subtle mb-5">
-                        <span className="rounded-full border border-accent/30 bg-accent/10 text-accent px-3 py-0.5">{post.category}</span>
-                        {date && <span>{date}</span>}
-                        {post.read_time && <span>· {post.read_time}</span>}
+                <div className="hero-bg">
+                    <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-10">
+                        <div className="flex flex-wrap items-center gap-3 text-sm text-subtle mb-5">
+                            <span className="rounded-full border border-accent/30 bg-accent/10 text-accent px-3 py-0.5">{post.category}</span>
+                            {date && <span>{date}</span>}
+                            {post.read_time && <span>· {post.read_time}</span>}
+                        </div>
+
+                        <h1 className="text-3xl sm:text-4xl font-bold text-fg leading-tight tracking-tight">{post.title}</h1>
+                        <p className="mt-5 text-lg text-muted leading-relaxed">{post.excerpt}</p>
                     </div>
+                </div>
 
-                    <h1 className="text-3xl sm:text-4xl font-bold text-fg leading-tight tracking-tight">{post.title}</h1>
-                    <p className="mt-5 text-lg text-muted leading-relaxed">{post.excerpt}</p>
-
-                    <div className="mt-8 text-base leading-relaxed">
+                <article className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+                    <div className="text-base leading-relaxed">
                         <ArticleBody content={post.content} />
                     </div>
 
