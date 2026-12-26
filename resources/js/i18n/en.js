@@ -98,6 +98,7 @@ export default {
         subtitle: 'Engineers, designers, and AI specialists who will work on your project.',
         founderTitle: 'Behind Asvel',
         linkedin: 'LinkedIn profile',
+        contactCta: 'Start a conversation',
     },
     tech: {
         eyebrow: 'Technology',

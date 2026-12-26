@@ -98,6 +98,7 @@ export default {
         subtitle: 'Engineer, desainer, dan spesialis AI yang akan mengerjakan proyek Anda.',
         founderTitle: 'Di balik Asvel',
         linkedin: 'Profil LinkedIn',
+        contactCta: 'Diskusi langsung',
     },
     tech: {
         eyebrow: 'Teknologi',

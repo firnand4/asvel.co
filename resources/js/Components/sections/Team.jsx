@@ -5,15 +5,15 @@ const initials = (name = '') => name.split(/\s+/).filter(Boolean).map(w => w[0])
 const hasLinkedIn = (m) => m.linkedin_url && m.linkedin_url !== '#';
 
 // Photo, or initials until a photo is uploaded
-function MemberPhoto({ member, className = '', initialsClass = 'h-24 w-24 text-3xl' }) {
+function MemberPhoto({ member, className = 'aspect-square', imgClassName = '', initialsClass = 'h-24 w-24 text-3xl' }) {
     return (
-        <div className={`relative aspect-square flex items-center justify-center bg-brand/[0.07] overflow-hidden ${className}`}>
+        <div className={`relative flex items-center justify-center bg-brand/[0.07] overflow-hidden ${className}`}>
             {member.photo ? (
                 <img
                     src={`/${member.photo}`}
                     alt={member.name}
                     loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className={`absolute inset-0 w-full h-full object-cover ${imgClassName}`}
                 />
             ) : (
                 <span className={`grid place-items-center rounded-full bg-brand/15 font-bold text-brand ${initialsClass}`}>
@@ -24,33 +24,88 @@ function MemberPhoto({ member, className = '', initialsClass = 'h-24 w-24 text-3
     );
 }
 
-// A single member is presented as the founder profile instead of a one-card grid.
+// A single member is presented as an editorial founder profile rather than a stretched card.
 function FounderProfile({ member, t }) {
-    return (
-        <div className="fade-up opacity-0 translate-y-6 transition duration-700 grid md:grid-cols-[minmax(0,280px)_1fr] bg-surface rounded-xl border border-line-soft overflow-hidden">
-            <MemberPhoto member={member} className="md:h-full md:aspect-auto" initialsClass="h-32 w-32 text-5xl" />
+    const scrollToContact = (e) => {
+        e.preventDefault();
+        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    };
 
-            <div className="p-6 sm:p-10 flex flex-col justify-center">
-                <h3 className="text-2xl md:text-3xl font-bold tracking-tight">{member.name}</h3>
-                <div className="text-brand mt-1">{member.role}</div>
+    const skills = (member.skills || []).filter(Boolean);
+
+    return (
+        <div className="max-w-5xl mx-auto grid md:grid-cols-[290px_1fr] lg:grid-cols-[330px_1fr] gap-8 lg:gap-14 items-center">
+            {/* Framed portrait */}
+            <div className="fade-up opacity-0 translate-y-6 transition duration-700 group w-full max-w-[300px] sm:max-w-[320px] md:max-w-none mx-auto md:mx-0">
+                <div className="rounded-2xl border border-line bg-surface p-2 shadow-[0_18px_40px_-24px_rgba(24,24,23,0.22)] dark:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.65)]">
+                    <MemberPhoto
+                        member={member}
+                        className="aspect-[4/5] rounded-xl"
+                        imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        initialsClass="h-32 w-32 text-5xl"
+                    />
+                </div>
+            </div>
+
+            {/* Editorial profile content */}
+            <div className="fade-up opacity-0 translate-y-6 transition duration-700 delay-150">
+                <div className="eyebrow">{t.team.founderTitle}</div>
+
+                <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-fg leading-tight">
+                    {member.name}
+                </h2>
+
+                <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
+                    <span className="font-semibold text-brand">{member.role}</span>
+                    {member.expertise && (
+                        <>
+                            <span className="text-line" aria-hidden="true">·</span>
+                            <span className="text-subtle">{member.expertise}</span>
+                        </>
+                    )}
+                </div>
 
                 {member.bio && (
-                    <p className="text-fg-2 leading-relaxed mt-5 max-w-2xl">
+                    <p className="mt-6 pt-6 border-t border-line text-fg-2 text-[15px] sm:text-base leading-relaxed max-w-xl">
                         {member.bio}
                     </p>
                 )}
 
-                {hasLinkedIn(member) && (
-                    <a
-                        href={member.linkedin_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-6 inline-flex items-center gap-2 self-start rounded-full border border-line px-4 py-2 text-sm font-semibold text-fg hover:border-fg/40 transition-colors"
-                    >
-                        <span className="grid h-5 w-5 place-items-center rounded bg-[#0A66C2] text-[10px] font-bold text-white" aria-hidden="true">in</span>
-                        {t.team.linkedin}
-                    </a>
+                {skills.length > 0 && (
+                    <div className="mt-5 flex flex-wrap gap-2">
+                        {skills.map(skill => (
+                            <span
+                                key={skill}
+                                className="rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-muted"
+                            >
+                                {skill}
+                            </span>
+                        ))}
+                    </div>
                 )}
+
+                <div className="mt-7 flex flex-wrap items-center gap-4">
+                    {hasLinkedIn(member) && (
+                        <a
+                            href={member.linkedin_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-fg hover:border-fg/35 hover:-translate-y-0.5 transition-all"
+                        >
+                            <span className="grid h-5 w-5 place-items-center rounded bg-[#0A66C2] text-[10px] font-bold text-white" aria-hidden="true">in</span>
+                            {t.team.linkedin}
+                        </a>
+                    )}
+
+                    <a
+                        href="#contact"
+                        onClick={scrollToContact}
+                        className="group inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-fg transition-colors"
+                    >
+                        {t.team.contactCta}
+                        <span className="inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                    </a>
+                </div>
             </div>
         </div>
     );
@@ -77,22 +132,22 @@ export default function Team({ team = [] }) {
     const isFounder = team.length === 1;
 
     return (
-        <section id="team" className="py-20 text-fg overflow-hidden" ref={ref}>
+        <section id="team" className="py-20 md:py-24 text-fg overflow-hidden" ref={ref}>
             <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
 
-                <div className="mb-10 max-w-2xl fade-up opacity-0 translate-y-6 transition duration-700">
-                    {!isFounder && <div className="eyebrow mb-4">{t.team.eyebrow}</div>}
+                {!isFounder && (
+                    <div className="mb-12 max-w-2xl fade-up opacity-0 translate-y-6 transition duration-700">
+                        <div className="eyebrow mb-4">{t.team.eyebrow}</div>
 
-                    <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight">
-                        {isFounder ? t.team.founderTitle : t.team.title}
-                    </h2>
+                        <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight">
+                            {t.team.title}
+                        </h2>
 
-                    {!isFounder && (
                         <p className="text-muted mt-6 max-w-xl leading-relaxed">
                             {t.team.subtitle}
                         </p>
-                    )}
-                </div>
+                    </div>
+                )}
 
                 {isFounder ? (
                     <FounderProfile member={team[0]} t={t} />
