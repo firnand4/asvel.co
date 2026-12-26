@@ -66,6 +66,7 @@ class TeamController extends Controller
     {
         $validated = $request->validate([
             'name'         => 'required|string|max:255',
+            'full_name'    => 'nullable|string|max:255',
             'role'         => 'required|string|max:255',
             'expertise'    => 'required|string|max:255',
             'bio'          => 'nullable|string',
@@ -73,6 +74,8 @@ class TeamController extends Controller
             'photo'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'remove_photo' => 'nullable|boolean',
             'linkedin_url' => 'nullable|url|max:255',
+            'sinta_url'    => 'nullable|url|max:255',
+            'scholar_url'  => 'nullable|url|max:255',
             'order'        => 'required|integer',
             'is_active'    => 'required|boolean',
         ]);

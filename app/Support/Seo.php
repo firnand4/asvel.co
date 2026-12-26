@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\SiteSetting;
+use App\Models\TeamMember;
 use Illuminate\Support\Str;
 
 /**
@@ -63,6 +64,43 @@ class Seo
             ] : null,
             'areaServed'  => 'ID',
             'sameAs'      => $sameAs ?: null,
+        ]);
+    }
+
+    /** schema.org Person for the founder. */
+    public static function founder(?TeamMember $member = null): ?array
+    {
+        if (! $member) {
+            return null;
+        }
+
+        $s = SiteSetting::allKeyed();
+        $companyName = $s['company_name'] ?? 'Asvel Coding Factory';
+
+        $sameAs = collect([$member->linkedin_url, $member->sinta_url, $member->scholar_url])
+            ->filter(fn ($url) => $url && Str::startsWith($url, ['http://', 'https://']))
+            ->values()
+            ->all();
+
+        $fullName = $member->full_name
+            ?: (stripos((string) $member->name, 'firnanda') !== false ? 'Firnanda Al-Islama Achyunda Putra' : null);
+
+        return array_filter([
+            '@context'      => 'https://schema.org',
+            '@type'         => 'Person',
+            '@id'           => self::url('/#founder'),
+            'name'          => $fullName ?: $member->name,
+            'alternateName' => ($fullName && $fullName !== $member->name) ? $member->name : null,
+            'jobTitle'      => $member->role ?: null,
+            'description'   => $member->bio ?: null,
+            'image'         => $member->photo ? self::url($member->photo) : null,
+            'worksFor'      => [
+                '@type' => 'Organization',
+                '@id'   => self::url('/#business'),
+                'name'  => $companyName,
+                'url'   => self::url('/'),
+            ],
+            'sameAs'        => $sameAs ?: null,
         ]);
     }
 

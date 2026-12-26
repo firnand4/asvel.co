@@ -7,7 +7,7 @@ export default {
         about: 'About',
         services: 'Services',
         portfolio: 'Portfolio',
-        team: 'Team',
+        team: 'Founder',
         process: 'Process',
         blog: 'Blog',
         contact: 'Contact',

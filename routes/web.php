@@ -56,6 +56,8 @@ Route::get('/', function () {
             'technologies' => $techStacks->count(),
             'team'         => $team->count(),
         ],
+    ])->withViewData([
+        'jsonLd' => array_values(array_filter([Seo::founder($team->first())])),
     ]);
 })->name('home');
 

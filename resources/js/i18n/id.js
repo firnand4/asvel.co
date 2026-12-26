@@ -7,7 +7,7 @@ export default {
         about: 'Tentang',
         services: 'Layanan',
         portfolio: 'Portofolio',
-        team: 'Tim',
+        team: 'Founder',
         process: 'Proses',
         blog: 'Blog',
         contact: 'Kontak',

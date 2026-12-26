@@ -49,7 +49,7 @@ function HomeContent({ team, services, portfolio, blogPosts, testimonials, techS
                 <Services services={services} servicePages={servicePages} />
                 <Portfolio projects={portfolio} />
                 <Testimonials testimonials={testimonials} />
-                <Team team={team} />
+                <Team team={team} settings={s} />
                 <TechStack techStack={techStacks} />
                 <Process />
                 <Blog posts={blogPosts} />

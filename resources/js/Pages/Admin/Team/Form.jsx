@@ -8,12 +8,15 @@ export default function Form({ member }) {
     const isEditing = !!member.id;
     const { data, setData, post, processing, errors } = useForm({
         name: member.name || '',
+        full_name: member.full_name || '',
         role: member.role || '',
         expertise: member.expertise || '',
         bio: member.bio || '',
         photo: null,
         remove_photo: false,
         linkedin_url: member.linkedin_url || '',
+        sinta_url: member.sinta_url || '',
+        scholar_url: member.scholar_url || '',
         order: member.order || 0,
         is_active: member.is_active ?? true,
         skills: member.skills || [],
@@ -55,6 +58,16 @@ export default function Form({ member }) {
                             />
                             {errors.role && <div className="badge-danger" style={{padding: '0.2rem', marginTop: '0.2rem', fontSize: '0.7rem'}}>{errors.role}</div>}
                         </div>
+                    </div>
+
+                    <div className="admin-form-group">
+                        <label className="admin-label">Full Name (optional, displayed subtly under name &amp; JSON-LD)</label>
+                        <input
+                            type="text" className="admin-input"
+                            placeholder="Contoh: Firnanda Al-Islama Achyunda Putra"
+                            value={data.full_name} onChange={e => setData('full_name', e.target.value)}
+                        />
+                        {errors.full_name && <div className="badge-danger" style={{padding: '0.2rem', marginTop: '0.2rem', fontSize: '0.7rem'}}>{errors.full_name}</div>}
                     </div>
 
                     <div className="admin-form-group">
@@ -111,6 +124,29 @@ export default function Form({ member }) {
                             type="url" className="admin-input"
                             value={data.linkedin_url} onChange={e => setData('linkedin_url', e.target.value)}
                         />
+                        {errors.linkedin_url && <div className="badge-danger" style={{padding: '0.2rem', marginTop: '0.2rem', fontSize: '0.7rem'}}>{errors.linkedin_url}</div>}
+                    </div>
+
+                    <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem'}}>
+                        <div className="admin-form-group">
+                            <label className="admin-label">SINTA URL</label>
+                            <input
+                                type="url" className="admin-input"
+                                placeholder="https://sinta.kemdikbud.go.id/authors/profile/..."
+                                value={data.sinta_url} onChange={e => setData('sinta_url', e.target.value)}
+                            />
+                            {errors.sinta_url && <div className="badge-danger" style={{padding: '0.2rem', marginTop: '0.2rem', fontSize: '0.7rem'}}>{errors.sinta_url}</div>}
+                        </div>
+
+                        <div className="admin-form-group">
+                            <label className="admin-label">Google Scholar URL</label>
+                            <input
+                                type="url" className="admin-input"
+                                placeholder="https://scholar.google.com/citations?user=..."
+                                value={data.scholar_url} onChange={e => setData('scholar_url', e.target.value)}
+                            />
+                            {errors.scholar_url && <div className="badge-danger" style={{padding: '0.2rem', marginTop: '0.2rem', fontSize: '0.7rem'}}>{errors.scholar_url}</div>}
+                        </div>
                     </div>
 
                     <TagInput
