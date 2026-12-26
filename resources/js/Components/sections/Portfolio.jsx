@@ -48,11 +48,8 @@ export function ProjectCard({ project: p, t, className = '', hidden = false, uni
     const liveUrl = p.live_url && /^https?:\/\//i.test(p.live_url.trim()) ? p.live_url.trim() : null;
     const hasProblemOrResult = Boolean(p.problem || p.result);
 
-    return (
-        <div
-            className={`bg-surface rounded-lg overflow-hidden border border-line-soft hover:border-brand/40 transition-colors duration-300 group ${uniform ? 'flex flex-col' : ''} ${className}`}
-            aria-hidden={hidden || undefined}
-        >
+    const cardContent = (
+        <>
             <ProjectImage project={p} uniform={uniform} />
 
             <div className={`p-5 flex flex-col gap-2 ${uniform ? 'flex-1' : ''}`}>
@@ -62,18 +59,11 @@ export function ProjectCard({ project: p, t, className = '', hidden = false, uni
                     </span>
                 )}
 
-                <h3 className={`text-base font-semibold leading-snug text-fg group-hover:text-brand transition-colors ${clamp(2)}`} title={uniform ? p.title : undefined}>
-                    {liveUrl ? (
-                        <a
-                            href={liveUrl}
-                            target="_blank"
-                            rel="noopener"
-                            tabIndex={hidden ? -1 : undefined}
-                            className="hover:underline"
-                        >
-                            {p.title}
-                        </a>
-                    ) : p.title}
+                <h3
+                    className={`text-base font-semibold leading-snug text-fg ${liveUrl ? 'group-hover:text-brand transition-colors' : ''} ${clamp(2)}`}
+                    title={uniform ? p.title : undefined}
+                >
+                    {p.title}
                 </h3>
 
                 {p.description && (
@@ -111,19 +101,38 @@ export function ProjectCard({ project: p, t, className = '', hidden = false, uni
 
                 {liveUrl && (
                     <div className={uniform && !hasProblemOrResult ? 'mt-auto pt-2' : 'pt-2'}>
-                        <a
-                            href={liveUrl}
-                            target="_blank"
-                            rel="noopener"
-                            tabIndex={hidden ? -1 : undefined}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2/70 px-3 py-1 text-xs font-semibold text-fg-2 hover:border-brand/50 hover:text-brand transition-colors"
-                        >
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2/70 px-3 py-1 text-xs font-semibold text-fg-2 group-hover:border-brand/50 group-hover:text-brand transition-colors">
                             {t.portfolio.visitWebsite || 'Lihat website'}
                             <span aria-hidden="true">↗</span>
-                        </a>
+                        </span>
                     </div>
                 )}
             </div>
+        </>
+    );
+
+    if (liveUrl) {
+        return (
+            <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener"
+                draggable={false}
+                tabIndex={hidden ? -1 : undefined}
+                aria-hidden={hidden || undefined}
+                className={`block bg-surface rounded-lg overflow-hidden border border-line-soft hover:border-brand/40 transition-colors duration-300 group cursor-pointer ${uniform ? 'flex flex-col' : ''} ${className}`}
+            >
+                {cardContent}
+            </a>
+        );
+    }
+
+    return (
+        <div
+            className={`bg-surface rounded-lg overflow-hidden border border-line-soft cursor-default ${uniform ? 'flex flex-col' : ''} ${className}`}
+            aria-hidden={hidden || undefined}
+        >
+            {cardContent}
         </div>
     );
 }
@@ -299,21 +308,15 @@ export default function Portfolio({ projects = [] }) {
     }, [marquee]);
 
     // Mouse drag and touch swipe (touch-action: pan-y keeps vertical page scrolling on phones).
+    // Pointer capture is deferred until movement exceeds 4px so normal clicks on linked cards fire reliably.
     const onPointerDown = (e) => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
-        if (e.target.closest('a')) return;
         const m = motion.current;
         m.tween = null;
         m.fling = 0;
         m.speed = 0;
         m.moved = false;
-        m.drag = { id: e.pointerId, x: e.clientX, offset: m.offset, lastX: e.clientX, lastT: performance.now(), velocity: 0 };
-        try {
-            e.currentTarget.setPointerCapture(e.pointerId); // keep receiving moves outside the strip
-        } catch {
-            // pointer already gone; the drag still works while it stays over the strip
-        }
-        setDragging(true);
+        m.drag = { id: e.pointerId, x: e.clientX, offset: m.offset, lastX: e.clientX, lastT: performance.now(), velocity: 0, captured: false };
     };
 
     const onPointerMove = (e) => {
@@ -321,7 +324,19 @@ export default function Portfolio({ projects = [] }) {
         if (!m.drag || m.drag.id !== e.pointerId) return;
         const now = performance.now();
         const dx = e.clientX - m.drag.x;
-        if (Math.abs(dx) > 4) m.moved = true;
+        if (!m.moved && Math.abs(dx) > 4) {
+            m.moved = true;
+            if (!m.drag.captured) {
+                try {
+                    e.currentTarget.setPointerCapture(e.pointerId); // keep receiving moves outside the strip
+                } catch {
+                    // pointer already gone; the drag still works while it stays over the strip
+                }
+                m.drag.captured = true;
+            }
+            setDragging(true);
+        }
+        if (!m.moved) return;
         m.offset = m.drag.offset - dx;
         const dt = (now - m.drag.lastT) / 1000;
         if (dt > 0) {
@@ -335,11 +350,13 @@ export default function Portfolio({ projects = [] }) {
     const endDrag = (e) => {
         const m = motion.current;
         if (!m.drag || m.drag.id !== e.pointerId) return;
-        // no fling if the pointer stopped before release
-        const idle = performance.now() - m.drag.lastT > 80;
-        m.fling = idle ? 0 : Math.max(-2500, Math.min(2500, m.drag.velocity));
+        if (m.moved) {
+            // no fling if the pointer stopped before release
+            const idle = performance.now() - m.drag.lastT > 80;
+            m.fling = idle ? 0 : Math.max(-2500, Math.min(2500, m.drag.velocity));
+            m.resumeAt = performance.now() + RESUME_AFTER_MS;
+        }
         m.drag = null;
-        m.resumeAt = performance.now() + RESUME_AFTER_MS;
         setDragging(false);
     };
 
