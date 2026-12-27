@@ -20,6 +20,8 @@
         "vite": "^5.1.4"
     },
     "dependencies": {
+        "isomorphic-dompurify": "^3.19.0",
+        "marked": "^18.4.4",
         "react": "^18.2.0",
         "react-dom": "^18.2.0"
     }

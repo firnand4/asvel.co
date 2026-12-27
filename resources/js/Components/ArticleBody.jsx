@@ -1,28 +1,55 @@
-// Article content is plain text: blocks separated by blank lines,
-// "## " for headings, "- " for bullet lists, "1. " for numbered lists.
-export default function ArticleBody({ content }) {
-    const blocks = (content || '').trim().split(/\n\s*\n/);
+import { Marked } from 'marked';
+import DOMPurify from 'isomorphic-dompurify';
 
-    return blocks.map((block, i) => {
-        const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+const INTERNAL_HOSTS = new Set(['asvel.id', 'www.asvel.id', 'asvel.co', 'www.asvel.co']);
 
-        if (lines[0]?.startsWith('## ')) {
-            return <h2 key={i} className="text-2xl font-bold text-fg mt-12 mb-4">{lines[0].slice(3)}</h2>;
+const md = new Marked({
+    gfm: true,
+    breaks: true,
+});
+
+function isExternalHref(href) {
+    if (!href) return false;
+    const trimmed = href.trim();
+    if (!/^(https?:)?\/\//i.test(trimmed)) return false;
+    try {
+        const url = new URL(trimmed.startsWith('//') ? `https:${trimmed}` : trimmed);
+        return !INTERNAL_HOSTS.has(url.hostname.toLowerCase());
+    } catch {
+        return false;
+    }
+}
+
+let hookInstalled = false;
+function ensurePurifyHook() {
+    if (hookInstalled || typeof DOMPurify?.addHook !== 'function') return;
+    hookInstalled = true;
+
+    DOMPurify.addHook('afterSanitizeAttributes', (node) => {
+        if (node.tagName === 'A' && node.hasAttribute('href')) {
+            const href = node.getAttribute('href') || '';
+            if (isExternalHref(href) || node.getAttribute('target') === '_blank') {
+                node.setAttribute('target', '_blank');
+                const existing = (node.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
+                if (!existing.includes('noopener')) existing.push('noopener');
+                node.setAttribute('rel', existing.join(' '));
+            }
         }
-        if (lines.every(l => l.startsWith('- '))) {
-            return (
-                <ul key={i} className="list-disc pl-6 space-y-2 my-6 marker:text-accent">
-                    {lines.map((l, j) => <li key={j}>{l.slice(2)}</li>)}
-                </ul>
-            );
-        }
-        if (lines.every(l => /^\d+\.\s/.test(l))) {
-            return (
-                <ol key={i} className="list-decimal pl-6 space-y-2 my-6 marker:text-accent">
-                    {lines.map((l, j) => <li key={j}>{l.replace(/^\d+\.\s/, '')}</li>)}
-                </ol>
-            );
-        }
-        return <p key={i} className="my-5">{lines.join(' ')}</p>;
     });
+}
+
+export function renderArticleHtml(content) {
+    if (!content) return '';
+    ensurePurifyHook();
+    const rawHtml = md.parse(String(content));
+    return DOMPurify.sanitize(rawHtml, {
+        ADD_ATTR: ['target', 'rel'],
+    });
+}
+
+export default function ArticleBody({ content }) {
+    const html = renderArticleHtml(content);
+    if (!html) return null;
+
+    return <div className="article-body" dangerouslySetInnerHTML={{ __html: html }} />;
 }
