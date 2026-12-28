@@ -1,4 +1,4 @@
-import { useLang, waLink } from '../i18n';
+import { useLang, waLink, formatWaDisplay } from '../i18n';
 
 export default function Footer({ settings, copy, servicePages = [] }) {
     const { t, lang } = useLang();
@@ -59,8 +59,8 @@ export default function Footer({ settings, copy, servicePages = [] }) {
 
                         <div className="space-y-3 text-sm">
                             <a href={`mailto:${settings?.email}`} className="block hover:text-accent transition-colors">{settings?.email}</a>
-                            <a href={waLink(settings?.whatsapp_number, t.wa.message)} target="_blank" rel="noreferrer" className="block hover:text-accent transition-colors">
-                                WhatsApp {settings?.whatsapp}
+                            <a href={waLink(settings?.whatsapp_number || settings?.whatsapp, t.wa.message)} target="_blank" rel="noreferrer" className="block hover:text-accent transition-colors">
+                                WhatsApp {formatWaDisplay(settings?.whatsapp || settings?.whatsapp_number)}
                             </a>
                             <div>{settings?.office_address}</div>
                         </div>

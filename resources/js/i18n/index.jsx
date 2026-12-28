@@ -49,7 +49,19 @@ export function useLang() {
     return useContext(LanguageContext);
 }
 
+// Format a stored WhatsApp number (e.g. "6281559998144") for display: "0815-5999-8144".
+export function formatWaDisplay(number) {
+    if (!number) return '';
+    let digits = String(number).replace(/\D/g, '');
+    if (!digits) return String(number);
+    if (digits.startsWith('62')) {
+        digits = '0' + digits.slice(2);
+    }
+    return [digits.slice(0, 4), digits.slice(4, 8), digits.slice(8)].filter(Boolean).join('-');
+}
+
 // Build a wa.me link with a prefilled message.
 export function waLink(number, message) {
-    return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+    const digits = String(number || '').replace(/\D/g, '');
+    return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }

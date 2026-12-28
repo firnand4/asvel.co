@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useForm, usePage } from '@inertiajs/react';
-import { useLang, waLink } from '../../i18n';
+import { useLang, waLink, formatWaDisplay } from '../../i18n';
 
 const inputClass = 'w-full px-4 py-3 rounded-lg bg-surface border border-line focus:border-accent/50 focus:outline-none transition-colors text-sm text-fg';
 
@@ -46,7 +46,7 @@ export default function Contact({ settings }) {
 
     const info = [
         [t.contact.labelEmail, settings?.email, `mailto:${settings?.email}`],
-        [t.contact.labelWa, settings?.whatsapp, waLink(settings?.whatsapp_number, t.wa.message)],
+        [t.contact.labelWa, formatWaDisplay(settings?.whatsapp || settings?.whatsapp_number), waLink(settings?.whatsapp_number || settings?.whatsapp, t.wa.message)],
         [t.contact.labelAddress, settings?.office_address],
         [t.contact.labelHours, settings?.office_hours],
     ].filter(([, value]) => value);
