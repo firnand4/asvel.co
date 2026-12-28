@@ -4,17 +4,22 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
+use Database\Seeders\SiteSettingSeeder;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class SettingController extends Controller
 {
-   public function index()
-{
-    return Inertia::render('Admin/Settings', [
-        'settings' => SiteSetting::all()
-    ]);
-}
+    public function index()
+    {
+        foreach (SiteSettingSeeder::WHY_ASVEL_DEFAULTS as $s) {
+            SiteSetting::firstOrCreate(['key' => $s['key']], $s);
+        }
+
+        return Inertia::render('Admin/Settings', [
+            'settings' => SiteSetting::all()
+        ]);
+    }
 
     public function update(Request $request)
     {

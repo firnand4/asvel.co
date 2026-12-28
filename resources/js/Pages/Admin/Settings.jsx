@@ -30,6 +30,13 @@ export default function Settings({ settings }) {
         'Hero & Branding': ['company_name', 'tagline', 'subheadline'],
         'Contact Info': ['email', 'whatsapp', 'whatsapp_number', 'office_address', 'office_hours', 'maps_embed_url'],
         'About Section': ['about_intro', 'vision', 'mission'],
+        'Why Asvel Section': [
+            'why_asvel_title',
+            'why_asvel_1_title', 'why_asvel_1_desc',
+            'why_asvel_2_title', 'why_asvel_2_desc',
+            'why_asvel_3_title', 'why_asvel_3_desc',
+            'why_asvel_4_title', 'why_asvel_4_desc',
+        ],
         'Social Media': ['linkedin_url', 'github_url', 'twitter_url', 'instagram_url'],
     };
 

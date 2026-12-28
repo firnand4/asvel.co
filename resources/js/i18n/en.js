@@ -69,6 +69,30 @@ export default {
         subtitle: 'From AI computer vision to web and Android apps, all handled by one team.',
         more: 'Learn more',
     },
+    whyAsvel: {
+        eyebrow: 'Why Us',
+        title: 'Why choose us?',
+        prev: 'Previous point',
+        next: 'Next point',
+        items: [
+            {
+                title: 'Clear pricing and scope upfront',
+                desc: 'Features, cost, and timeline are agreed in writing before work begins.',
+            },
+            {
+                title: 'Direct access to the founder',
+                desc: 'Speak directly with the person designing your system.',
+            },
+            {
+                title: 'Specialized expertise',
+                desc: 'Experienced in WebGIS and AI computer vision, not just standard websites.',
+            },
+            {
+                title: 'Post-handover support',
+                desc: 'Guides, brief training, and fixes after your application goes live.',
+            },
+        ],
+    },
     portfolio: {
         eyebrow: 'Portfolio',
         title: 'Projects we have delivered',

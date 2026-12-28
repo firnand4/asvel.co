@@ -5,6 +5,7 @@ import WhatsAppButton from '../Components/WhatsAppButton';
 import Hero from '../Components/sections/Hero';
 import About from '../Components/sections/About';
 import Services from '../Components/sections/Services';
+import WhyAsvel from '../Components/sections/WhyAsvel';
 import Portfolio from '../Components/sections/Portfolio';
 import Testimonials from '../Components/sections/Testimonials';
 import Team from '../Components/sections/Team';
@@ -47,6 +48,7 @@ function HomeContent({ team, services, portfolio, blogPosts, testimonials, techS
                 <Hero settings={s} copy={copy} stats={stats} hasPortfolio={portfolio.length > 0} />
                 <About copy={copy} />
                 <Services services={services} servicePages={servicePages} />
+                <WhyAsvel settings={s} />
                 <Portfolio projects={portfolio} />
                 <Testimonials testimonials={testimonials} />
                 <Team team={team} settings={s} />

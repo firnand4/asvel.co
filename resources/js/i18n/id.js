@@ -69,6 +69,30 @@ export default {
         subtitle: 'Dari AI computer vision sampai aplikasi web dan Android, semua dikerjakan oleh satu tim.',
         more: 'Selengkapnya',
     },
+    whyAsvel: {
+        eyebrow: 'Keunggulan',
+        title: 'Kenapa memilih kami?',
+        prev: 'Poin sebelumnya',
+        next: 'Poin berikutnya',
+        items: [
+            {
+                title: 'Harga dan ruang lingkup jelas di awal',
+                desc: 'Fitur, biaya, dan jadwal disepakati tertulis sebelum mulai.',
+            },
+            {
+                title: 'Langsung dengan founder',
+                desc: 'Diskusi langsung dengan orang yang merancang sistem Anda.',
+            },
+            {
+                title: 'Keahlian khusus',
+                desc: 'Berpengalaman di WebGIS dan AI computer vision, bukan hanya website biasa.',
+            },
+            {
+                title: 'Dukungan setelah serah terima',
+                desc: 'Panduan, pelatihan singkat, dan perbaikan setelah aplikasi berjalan.',
+            },
+        ],
+    },
     portfolio: {
         eyebrow: 'Portofolio',
         title: 'Proyek yang sudah kami kerjakan',

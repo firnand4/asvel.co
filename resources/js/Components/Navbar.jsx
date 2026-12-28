@@ -2,7 +2,13 @@ import { useState, useEffect } from 'react';
 import { useLang, LANGUAGES } from '../i18n';
 import ThemeToggle from './ThemeToggle';
 
-const sectionIds = ['about', 'services', 'portfolio', 'team', 'process', 'blog', 'contact'];
+const navItems = [
+    { id: 'team', labelKey: 'about' },
+    { id: 'services', labelKey: 'services' },
+    { id: 'portfolio', labelKey: 'portfolio' },
+    { id: 'blog', labelKey: 'blog' },
+    { id: 'contact', labelKey: 'contact' },
+];
 
 export function LanguageSwitch({ className = '' }) {
     const { lang, setLang, t } = useLang();
@@ -29,11 +35,11 @@ export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
     const [active, setActive] = useState('');
-    const [available, setAvailable] = useState(sectionIds);
+    const [available, setAvailable] = useState(navItems);
 
     // Sections without data are not rendered, so hide their links too.
     useEffect(() => {
-        setAvailable(sectionIds.filter(id => document.getElementById(id)));
+        setAvailable(navItems.filter(item => document.getElementById(item.id)));
     }, []);
 
     useEffect(() => {
@@ -41,9 +47,11 @@ export default function Navbar() {
             setScrolled(window.scrollY > 20);
 
             let current = '';
-            sectionIds.forEach(id => {
+            let bestTop = -Infinity;
+            navItems.forEach(({ id }) => {
                 const el = document.getElementById(id);
-                if (el && window.scrollY >= el.offsetTop - 120) {
+                if (el && window.scrollY >= el.offsetTop - 120 && el.offsetTop > bestTop) {
+                    bestTop = el.offsetTop;
                     current = id;
                 }
             });
@@ -60,7 +68,7 @@ export default function Navbar() {
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     };
 
-    const links = available.map(id => ({ id, label: t.nav[id] }));
+    const links = available.map(item => ({ id: item.id, label: t.nav[item.labelKey] }));
 
     return (
         <>

@@ -33,11 +33,26 @@ class SiteSettingSeeder extends Seeder
             'Membuat software berkualitas yang selesai tepat waktu, sesuai anggaran, dan mudah dirawat.',
             'Membangun setiap sistem dengan arsitektur yang bersih, dokumentasi lengkap, serta pendampingan teknis berkelanjutan.',
         ],
+        'why_asvel_title' => [
+            'Kenapa memilih Asvel?',
+        ],
+    ];
+
+    public const WHY_ASVEL_DEFAULTS = [
+        ['key'=>'why_asvel_title','value'=>'Kenapa memilih kami?','type'=>'text','label'=>'Section Title'],
+        ['key'=>'why_asvel_1_title','value'=>'Harga dan ruang lingkup jelas di awal','type'=>'text','label'=>'Point 1 — Title'],
+        ['key'=>'why_asvel_1_desc','value'=>'Fitur, biaya, dan jadwal disepakati tertulis sebelum mulai.','type'=>'textarea','label'=>'Point 1 — Description'],
+        ['key'=>'why_asvel_2_title','value'=>'Langsung dengan founder','type'=>'text','label'=>'Point 2 — Title'],
+        ['key'=>'why_asvel_2_desc','value'=>'Diskusi langsung dengan orang yang merancang sistem Anda.','type'=>'textarea','label'=>'Point 2 — Description'],
+        ['key'=>'why_asvel_3_title','value'=>'Keahlian khusus','type'=>'text','label'=>'Point 3 — Title'],
+        ['key'=>'why_asvel_3_desc','value'=>'Berpengalaman di WebGIS dan AI computer vision, bukan hanya website biasa.','type'=>'textarea','label'=>'Point 3 — Description'],
+        ['key'=>'why_asvel_4_title','value'=>'Dukungan setelah serah terima','type'=>'text','label'=>'Point 4 — Title'],
+        ['key'=>'why_asvel_4_desc','value'=>'Panduan, pelatihan singkat, dan perbaikan setelah aplikasi berjalan.','type'=>'textarea','label'=>'Point 4 — Description'],
     ];
 
     public function run(): void
     {
-        $settings = [
+        $settings = array_merge([
             ['key'=>'company_name','value'=>'Asvel Coding Factory','type'=>'text','label'=>'Company Name'],
             ['key'=>'tagline','value'=>'Software dan AI computer vision untuk bisnis Anda','type'=>'text','label'=>'Hero Tagline'],
             ['key'=>'subheadline','value'=>'Kami membuat website, aplikasi mobile, dan sistem kamera pintar yang bisa mengenali objek secara otomatis, mulai dari menghitung orang hingga memantau kendaraan dan barang.','type'=>'textarea','label'=>'Hero Subheadline'],
@@ -54,7 +69,7 @@ class SiteSettingSeeder extends Seeder
             ['key'=>'github_url','value'=>'#','type'=>'text','label'=>'GitHub URL'],
             ['key'=>'twitter_url','value'=>'#','type'=>'text','label'=>'Twitter URL'],
             ['key'=>'instagram_url','value'=>'#','type'=>'text','label'=>'Instagram URL'],
-        ];
+        ], self::WHY_ASVEL_DEFAULTS);
 
         foreach ($settings as $s) {
             $setting = SiteSetting::firstOrCreate(['key' => $s['key']], $s);
