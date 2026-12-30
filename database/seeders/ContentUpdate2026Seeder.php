@@ -184,8 +184,8 @@ class ContentUpdate2026Seeder extends Seeder
         $address = 'Jl. Raya Karang Anyar, Krajan, Karanganyar, Kec. Poncokusumo, Kabupaten Malang, Jawa Timur 65157';
 
         $settings = [
-            ['key' => 'whatsapp',        'value' => '0813-3341-3109',       'type' => 'text', 'label' => 'WhatsApp Number'],
-            ['key' => 'whatsapp_number', 'value' => '6281333413109',        'type' => 'text', 'label' => 'WhatsApp Number (digits only)'],
+            ['key' => 'whatsapp',        'value' => '0815-5999-8144',       'type' => 'text', 'label' => 'WhatsApp Number'],
+            ['key' => 'whatsapp_number', 'value' => '6281559998144',        'type' => 'text', 'label' => 'WhatsApp Number (digits only)'],
             ['key' => 'email',           'value' => 'asvelcoding@gmail.com', 'type' => 'text', 'label' => 'Contact Email'],
             ['key' => 'office_address',  'value' => $address,               'type' => 'text', 'label' => 'Office Address'],
             [
@@ -247,7 +247,7 @@ Anda tidak perlu memahami teknis AI untuk memulai. Yang paling membantu adalah p
 
 ## Konsultasikan kebutuhan Anda
 
-Punya pekerjaan menghitung atau memantau yang ingin diotomatiskan? Ceritakan kebutuhan Anda kepada tim Asvel Coding Factory. Konsultasi awal gratis melalui WhatsApp di 0813-3341-3109 atau lewat tombol WhatsApp di halaman ini.
+Punya pekerjaan menghitung atau memantau yang ingin diotomatiskan? Ceritakan kebutuhan Anda kepada tim Asvel Coding Factory. Konsultasi awal gratis melalui WhatsApp di 0815-5999-8144 atau lewat tombol WhatsApp di halaman ini.
 TEXT;
 
     private const ARTICLE_WEB = <<<'TEXT'
@@ -310,7 +310,7 @@ Keuntungannya, sistem tumbuh mengikuti bisnis Anda, dan data sepenuhnya berada d
 
 ## Masih ragu mana yang cocok?
 
-Ceritakan alur kerja dan kendala yang Anda hadapi sekarang. Tim Asvel Coding Factory akan membantu menilai apakah aplikasi jadi sudah cukup atau sistem custom lebih tepat. Konsultasi gratis melalui WhatsApp di 0813-3341-3109 atau lewat tombol WhatsApp di halaman ini.
+Ceritakan alur kerja dan kendala yang Anda hadapi sekarang. Tim Asvel Coding Factory akan membantu menilai apakah aplikasi jadi sudah cukup atau sistem custom lebih tepat. Konsultasi gratis melalui WhatsApp di 0815-5999-8144 atau lewat tombol WhatsApp di halaman ini.
 TEXT;
 
     private const ARTICLE_MOBILE = <<<'TEXT'
@@ -364,6 +364,6 @@ Membahas hal-hal ini di awal membantu menghindari perubahan besar di tengah jala
 
 ## Mulai dari kebutuhan Anda
 
-Punya proses di lapangan yang masih manual dan ingin dirapikan? Ceritakan kepada tim Asvel Coding Factory. Konsultasi gratis melalui WhatsApp di 0813-3341-3109 atau lewat tombol WhatsApp di halaman ini.
+Punya proses di lapangan yang masih manual dan ingin dirapikan? Ceritakan kepada tim Asvel Coding Factory. Konsultasi gratis melalui WhatsApp di 0815-5999-8144 atau lewat tombol WhatsApp di halaman ini.
 TEXT;
 }

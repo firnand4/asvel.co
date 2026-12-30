@@ -2,11 +2,13 @@ import Seo from '../../Components/Seo';
 import ArticleBody from '../../Components/ArticleBody';
 import WhatsAppButton from '../../Components/WhatsAppButton';
 import ThemeToggle from '../../Components/ThemeToggle';
-import { LanguageProvider, useLang, waLink, formatReadTime } from '../../i18n';
+import { LanguageProvider, useLang, waLink, formatReadTime, formatWaDisplay } from '../../i18n';
 
 function Article({ post, settings, seo }) {
     const { lang, t } = useLang();
-    const wa = settings?.whatsapp_number || '6281333413109';
+    const wa = settings?.whatsapp_number || settings?.whatsapp || '6281559998144';
+    const waDisplay = formatWaDisplay(settings?.whatsapp || wa);
+    const content = (post.content || '').replace(/(?<!wa\.me\/)(?:0813-3341-3109|6281559998144)/g, waDisplay);
     const date = post.published_at
         ? new Date(post.published_at).toLocaleDateString(lang === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })
         : null;
@@ -44,7 +46,7 @@ function Article({ post, settings, seo }) {
 
                 <article className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
                     <div className="text-base leading-relaxed">
-                        <ArticleBody content={post.content} />
+                        <ArticleBody content={content} />
                     </div>
 
                     <div className="mt-14 rounded-xl border border-line bg-surface p-6 sm:p-8">

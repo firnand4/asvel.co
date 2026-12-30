@@ -6,7 +6,7 @@ import { LanguageProvider, useLang, formatReadTime } from '../../i18n';
 
 function BlogList({ posts, settings, seo }) {
     const { lang, t } = useLang();
-    const wa = settings?.whatsapp_number || '6281333413109';
+    const wa = settings?.whatsapp_number || settings?.whatsapp || '6281559998144';
 
     return (
         <>

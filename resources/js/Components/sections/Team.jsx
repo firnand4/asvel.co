@@ -36,7 +36,7 @@ function FounderProfile({ member, settings, t }) {
     const memberSkills = (member.skills || []).filter(Boolean);
     const skills = memberSkills.length > 0 ? memberSkills : DEFAULT_FOUNDER_SKILLS;
     const fullName = member.full_name || (/firnanda/i.test(member.name || '') ? FOUNDER_FULL_NAME : null);
-    const waHref = waLink(settings?.whatsapp_number || '6281333413109', t.wa.message);
+    const waHref = waLink(settings?.whatsapp_number || settings?.whatsapp || '6281559998144', t.wa.message);
 
     const profileLinks = [
         hasUrl(member.linkedin_url) && {

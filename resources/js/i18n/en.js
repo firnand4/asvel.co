@@ -157,7 +157,7 @@ export default {
     },
     blog: {
         eyebrow: 'Blog',
-        title: 'Articles from our team',
+        title: 'Articles & Tips',
         subtitle: 'Tips and lessons on software development and AI.',
         read: 'Read article',
         back: '← Back to home',

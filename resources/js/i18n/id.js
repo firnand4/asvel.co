@@ -157,7 +157,7 @@ export default {
     },
     blog: {
         eyebrow: 'Blog',
-        title: 'Artikel dari tim kami',
+        title: 'Artikel & Tips',
         subtitle: 'Tips dan pengalaman seputar pengembangan software dan AI.',
         read: 'Baca artikel',
         back: '← Kembali ke beranda',

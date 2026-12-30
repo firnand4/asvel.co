@@ -18,8 +18,8 @@ import { LanguageProvider, useLang } from '../i18n';
 const defaultSettings = {
     company_name: 'Asvel Coding Factory',
     email: 'firnanda.aap@gmail.com',
-    whatsapp: '+62 813-3341-3109',
-    whatsapp_number: '6281333413109',
+    whatsapp: '0815-5999-8144',
+    whatsapp_number: '6281559998144',
     office_address: 'Malang, Jawa Timur, Indonesia',
     office_hours: '24/7',
 };

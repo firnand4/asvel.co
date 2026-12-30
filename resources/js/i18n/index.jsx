@@ -68,6 +68,9 @@ export function formatReadTime(readTime) {
 
 // Build a wa.me link with a prefilled message.
 export function waLink(number, message) {
-    const digits = String(number || '').replace(/\D/g, '');
+    let digits = String(number || '').replace(/\D/g, '');
+    if (digits.startsWith('0')) {
+        digits = '62' + digits.slice(1);
+    }
     return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }

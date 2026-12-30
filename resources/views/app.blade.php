@@ -30,6 +30,7 @@
         @inertiaHead
 
         @php($seo = $page['props']['seo'] ?? null)
+        @php($ogImage = $seo['image'] ?? \App\Support\Seo::url('images/og-default.png'))
 
         {{-- With SSR the title/meta/canonical/Open Graph come from <Seo> via @inertiaHead.
              Without SSR (node server down) print the essentials here so crawlers still get them. --}}
@@ -39,6 +40,14 @@
                 <meta name="description" content="{{ $seo['description'] }}" head-key="description" inertia>
                 <link rel="canonical" href="{{ $seo['canonical'] }}" head-key="canonical" inertia>
             @endif
+        @endif
+
+        @if (empty($__inertiaSsrResponse) || ! str_contains($__inertiaSsrResponse->head, 'og:image'))
+            <meta property="og:image" content="{{ $ogImage }}" head-key="og:image" inertia>
+            <meta property="og:image:width" content="{{ $seo['image_width'] ?? 1200 }}" head-key="og:image:width" inertia>
+            <meta property="og:image:height" content="{{ $seo['image_height'] ?? 630 }}" head-key="og:image:height" inertia>
+            <meta name="twitter:card" content="summary_large_image" head-key="twitter:card" inertia>
+            <meta name="twitter:image" content="{{ $ogImage }}" head-key="twitter:image" inertia>
         @endif
 
         {{-- Structured data on public pages (the ones that carry `seo`) --}}
