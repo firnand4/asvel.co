@@ -1,6 +1,7 @@
 import React from 'react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import { Link, useForm } from '@inertiajs/react';
+import { formatReadTime } from '@/i18n';
 
 export default function Index({ posts }) {
     const { delete: destroy } = useForm();
@@ -39,7 +40,7 @@ export default function Index({ posts }) {
                                     <td style={{fontSize: '1.5rem'}}>{p.emoji}</td>
                                     <td>
                                         <div style={{fontWeight: 600}}>{p.title}</div>
-                                        <div style={{fontSize: '0.75rem', opacity: 0.7}}>{p.read_time}</div>
+                                        <div style={{fontSize: '0.75rem', opacity: 0.7}}>{formatReadTime(p.read_time)}</div>
                                     </td>
                                     <td>
                                         <span className="admin-badge" style={{background: p.color+'22', color: p.color}}>

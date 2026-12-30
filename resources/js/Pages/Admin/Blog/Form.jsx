@@ -13,7 +13,7 @@ export default function Form({ post }) {
         content: post.content || '',
         emoji: post.emoji || '📝',
         color: post.color || '#6c63ff',
-        read_time: post.read_time || '5 min read',
+        read_time: post.read_time || '5 menit baca',
         is_published: post.is_published ?? true,
         published_at: post.published_at ? post.published_at.split('T')[0] : new Date().toISOString().split('T')[0],
     });

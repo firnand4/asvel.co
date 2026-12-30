@@ -2,7 +2,7 @@ import Seo from '../../Components/Seo';
 import ArticleBody from '../../Components/ArticleBody';
 import WhatsAppButton from '../../Components/WhatsAppButton';
 import ThemeToggle from '../../Components/ThemeToggle';
-import { LanguageProvider, useLang, waLink } from '../../i18n';
+import { LanguageProvider, useLang, waLink, formatReadTime } from '../../i18n';
 
 function Article({ post, settings, seo }) {
     const { lang, t } = useLang();
@@ -22,7 +22,7 @@ function Article({ post, settings, seo }) {
                         <span className="text-accent ml-0.5">.</span>
                     </a>
                     <div className="flex items-center gap-3">
-                        <a href="/#blog" className="text-sm text-muted hover:text-fg whitespace-nowrap">{t.blog.back}</a>
+                        <a href="/blog" className="text-sm text-muted hover:text-fg whitespace-nowrap">{t.blog.backToBlog}</a>
                         <ThemeToggle />
                     </div>
                 </div>
@@ -34,7 +34,7 @@ function Article({ post, settings, seo }) {
                         <div className="flex flex-wrap items-center gap-3 text-sm text-subtle mb-5">
                             <span className="rounded-full border border-accent/30 bg-accent/10 text-accent px-3 py-0.5">{post.category}</span>
                             {date && <span>{date}</span>}
-                            {post.read_time && <span>· {post.read_time}</span>}
+                            {post.read_time && <span>· {formatReadTime(post.read_time)}</span>}
                         </div>
 
                         <h1 className="text-3xl sm:text-4xl font-bold text-fg leading-tight tracking-tight">{post.title}</h1>

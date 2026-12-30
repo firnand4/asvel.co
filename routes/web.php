@@ -61,6 +61,25 @@ Route::get('/', function () {
     ]);
 })->name('home');
 
+Route::get('/blog', function () {
+    $posts = BlogPost::where('is_published', true)
+        ->orderByDesc('published_at')
+        ->orderByDesc('id')
+        ->get();
+
+    return Inertia::render('Blog/Index', [
+        'posts'    => $posts,
+        'settings' => SiteSetting::allKeyed(),
+        'seo'      => Seo::page(
+            'Blog | Asvel Coding Factory',
+            'Artikel, panduan, dan pengalaman seputar pengembangan software, WebGIS, aplikasi Android, dan AI computer vision dari tim Asvel Coding Factory.',
+            '/blog'
+        ),
+    ])->withViewData([
+        'jsonLd' => [Seo::breadcrumbs([['Beranda', '/'], ['Blog', '/blog']])],
+    ]);
+})->name('blog.index');
+
 Route::get('/blog/{slug}', function (string $slug) {
     $post = BlogPost::where('slug', $slug)->where('is_published', true)->firstOrFail();
 
@@ -71,7 +90,7 @@ Route::get('/blog/{slug}', function (string $slug) {
             'type' => 'article',
         ]),
     ])->withViewData([
-        'jsonLd' => [Seo::breadcrumbs([['Beranda', '/'], ['Blog', '/#blog'], [$post->title, '/blog/' . $post->slug]])],
+        'jsonLd' => [Seo::breadcrumbs([['Beranda', '/'], ['Blog', '/blog'], [$post->title, '/blog/' . $post->slug]])],
     ]);
 })->name('blog.show');
 

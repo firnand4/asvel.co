@@ -17,7 +17,15 @@ class SeoController extends Controller
             $urls->push(['loc' => Seo::url($page->path()), 'lastmod' => $page->updated_at, 'priority' => '0.9']);
         });
 
-        BlogPost::where('is_published', true)->whereNotNull('slug')->orderByDesc('published_at')->get()->each(function ($post) use ($urls) {
+        $posts = BlogPost::where('is_published', true)->whereNotNull('slug')->orderByDesc('published_at')->get();
+
+        $urls->push([
+            'loc'      => Seo::url('/blog'),
+            'lastmod'  => $posts->max('updated_at'),
+            'priority' => '0.8',
+        ]);
+
+        $posts->each(function ($post) use ($urls) {
             $urls->push(['loc' => Seo::url('/blog/' . $post->slug), 'lastmod' => $post->updated_at, 'priority' => '0.7']);
         });
 

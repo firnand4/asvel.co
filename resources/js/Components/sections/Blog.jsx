@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useLang } from '../../i18n';
+import { useLang, formatReadTime } from '../../i18n';
 
 export default function Blog({ posts = [] }) {
     const { t, lang } = useLang();
@@ -26,16 +26,25 @@ export default function Blog({ posts = [] }) {
             <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
 
                 {/* Header */}
-                <div className="mb-12 max-w-2xl fade-up">
-                    <div className="eyebrow mb-4">{t.blog.eyebrow}</div>
+                <div className="mb-12 flex flex-wrap items-end justify-between gap-6 fade-up">
+                    <div className="max-w-2xl">
+                        <div className="eyebrow mb-4">{t.blog.eyebrow}</div>
 
-                    <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
-                        {t.blog.title}
-                    </h2>
+                        <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+                            {t.blog.title}
+                        </h2>
 
-                    <p className="text-muted mt-6 max-w-xl font-light leading-relaxed">
-                        {t.blog.subtitle}
-                    </p>
+                        <p className="text-muted mt-6 max-w-xl font-light leading-relaxed">
+                            {t.blog.subtitle}
+                        </p>
+                    </div>
+
+                    <a
+                        href="/blog"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-accent transition-colors"
+                    >
+                        {t.blog.allArticles} →
+                    </a>
                 </div>
 
                 {/* Grid */}
@@ -66,7 +75,7 @@ export default function Blog({ posts = [] }) {
                                 <div className="text-xs text-subtle flex gap-3 mb-4">
                                     <span className="text-accent">{new Date(p.published_at).toLocaleDateString(lang === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
                                     <span>/</span>
-                                    <span>{p.read_time}</span>
+                                    <span>{formatReadTime(p.read_time)}</span>
                                 </div>
 
                                 {/* Title */}

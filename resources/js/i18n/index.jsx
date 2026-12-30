@@ -60,6 +60,12 @@ export function formatWaDisplay(number) {
     return [digits.slice(0, 4), digits.slice(4, 8), digits.slice(8)].filter(Boolean).join('-');
 }
 
+// Normalize English read-time strings (e.g. "5 min read") to "5 menit baca".
+export function formatReadTime(readTime) {
+    if (!readTime) return '';
+    return String(readTime).replace(/\bmin(?:s|utes?)?\s+read\b/gi, 'menit baca');
+}
+
 // Build a wa.me link with a prefilled message.
 export function waLink(number, message) {
     const digits = String(number || '').replace(/\D/g, '');
